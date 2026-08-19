@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DS_COMPUTER | Soluciones Tecnológicas</title>
+
+    <link rel="stylesheet" href="<?php echo e(asset('styles.css')); ?>">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>DS_COMPUTER</h1>
+        <p>Venta de Equipos Informáticos y Servicio Técnico Especializado</p>
+    </header>
+
+    <nav>
+        <button id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
+            ☰
+        </button>
+        <ul id="menu-nav">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section class="portada">
+            <h2>Bienvenido a DS_COMPUTER</h2>
+            <img src="<?php echo e(asset('img/portada.png')); ?>" alt="Portada DS_COMPUTER">
+            <p>
+                Somos una empresa especializada en venta de equipos de
+                computación y servicio técnico profesional.
+                Brindamos soluciones informáticas para hogares,
+                empresas e instituciones con atención rápida,
+                segura y garantizada.
+            </p>
+        </section>
+
+        <section class="servicios">
+            <h2>Nuestros Servicios</h2>
+            <div class="contenedor-servicios">
+                <article>
+                    <h3>💻 Mantenimiento de Computadoras</h3>
+                    <p>Limpieza interna, cambio de pasta térmica, optimización del sistema y actualización de componentes.</p>
+                </article>
+                <article>
+                    <h3>💼 Reparación de Laptops</h3>
+                    <p>Cambio de pantalla, teclado, batería, disco SSD, memoria RAM y reparación electrónica.</p>
+                </article>
+                <article>
+                    <h3>🖨 Mantenimiento de Impresoras</h3>
+                    <p>Limpieza, reparación, instalación de tinta continua, mantenimiento preventivo y correctivo.</p>
+                </article>
+                <article>
+                    <h3>📹 Cámaras de Seguridad</h3>
+                    <p>Instalación y configuración de sistemas DVR, NVR y cámaras IP.</p>
+                </article>
+                <article>
+                    <h3>🌐 Redes Informáticas</h3>
+                    <p>Cableado estructurado, configuración de routers, switches y redes empresariales.</p>
+                </article>
+                <article>
+                    <h3>🛒 Venta de Equipos</h3>
+                    <p>Computadoras Gamer, laptops, accesorios, periféricos y componentes.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="nosotros">
+            <h2>¿Quiénes Somos?</h2>
+            <p>
+                En DS_COMPUTER trabajamos para brindar soluciones
+                tecnológicas confiables. Nuestro compromiso es ofrecer un servicio técnico
+                profesional con garantía, utilizando herramientas
+                modernas y repuestos de calidad.
+            </p>
+        </section>
+
+        <section class="contacto">
+            <h2>Solicitar un Servicio Técnico</h2>
+
+            <form action="<?php echo e(route('servicio.guardar')); ?>" method="POST" novalidate>
+                <?php echo csrf_field(); ?>
+
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="ci">Carnet de Identidad</label>
+                <input type="text" id="ci" name="ci" required>
+
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required>
+
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="servicio">Servicio</label>
+                <select id="servicio" name="servicio">
+                    <option>Seleccione un servicio</option>
+                    <option>Mantenimiento de Computadoras</option>
+                    <option>Reparación de Laptops</option>
+                    <option>Mantenimiento de Impresoras</option>
+                    <option>Instalación de Cámaras</option>
+                    <option>Redes Informáticas</option>
+                    <option>Venta de Equipos</option>
+                </select>
+
+                <label for="fecha">Fecha de Visita</label>
+                <input type="date" id="fecha" name="fecha">
+
+                <input type="submit" value="Solicitar Servicio">
+
+                <p id="mensaje-formulario" class="mensaje-formulario"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>DS_COMPUTER</h3>
+        <p>Tecnología • Servicio Técnico • Redes • Cámaras • Impresoras</p>
+        <p>📞 +591 78611915</p>
+        <p>📧 bgus1792@gmail.com</p>
+        <p>📍 Oruro - Bolivia</p>
+        <p>© 2026 DS_COMPUTER | Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="<?php echo e(asset('script.js')); ?>"></script>
+
+</body>
+
+</html><?php /**PATH C:\laragon\www\computer\resources\views/inicio.blade.php ENDPATH**/ ?>
