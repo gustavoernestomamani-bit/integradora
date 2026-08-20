@@ -1,35 +1,28 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServicioController;
-use App\Models\Herramienta;
+
 
 Route::get('/', function () {
     return view('inicio');
-});
+})->name('inicio');
+
+
 
 Route::post('/solicitar', [ServicioController::class, 'guardar'])->name('servicio.guardar');
+Route::post('/solicitar', [ServicioController::class, 'store'])->name('servicio.store');
+Route::get('/reservas', [ServicioController::class, 'index'])->name('reservas.index');
 
-Route::get('/herramientas', function () {
-    $herramientas = Herramienta::all();
-    return view('herramientas.lista', ['herramientas' => $herramientas]);
-});
+Route::get('/servicios-info', function () {
+    return view('servicios-info');
+})->name('servicios.info');
 
-Route::get('/herramientas/nuevo', function () {
-    return view('herramientas.formulario');
-});
+Route::get('/nosotros', function () {
+    return view('nosotros');
+})->name('nosotros');
 
-Route::post('/herramientas/nuevo', function () {
-    $datosValidados = request()->validate([
-        'nombre' => 'required',
-        'precio' => 'required|integer',
-    ], [
-        'nombre.required' => 'Escribí el nombre de la herramienta.',
-        'precio.required' => 'Escribí el precio de la herramienta.',
-        'precio.integer'  => 'El precio se anota solo con cifras.',
-    ]);
-
-    Herramienta::create($datosValidados);
-
-    return redirect('/herramientas');
-});
+Route::get('/contacto', function () {
+    return view('contacto');
+})->name('contacto');
